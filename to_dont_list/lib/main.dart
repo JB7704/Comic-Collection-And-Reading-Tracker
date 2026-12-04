@@ -80,11 +80,11 @@ class _ToDoListState extends State<ToDoList> {
            // add comics read item set. unread: items.length - _itemset.length
            Text(
             'Comics Read: ${_itemSet.length}',
-            style: Theme.of(context).textTheme.titleMedium,
+            style: Theme.of(context).textTheme.headlineSmall,
           ),
           Text(
             'Comics Unread: ${items.length - _itemSet.length}',
-            style: Theme.of(context).textTheme.titleMedium,
+            style: Theme.of(context).textTheme.headlineSmall,
           ),
           const SizedBox(height: 10),
           Expanded(
@@ -129,8 +129,8 @@ void main() {
       fontFamily: GoogleFonts.roboto().fontFamily,
 
       textTheme: TextTheme(
-        headlineSmall: GoogleFonts.bangers(
-          fontSize: 26,
+        headlineSmall: GoogleFonts.roboto(
+          fontSize: 20,
         ),
         titleLarge: GoogleFonts.bangers(
           fontSize: 28,
