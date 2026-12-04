@@ -14,6 +14,7 @@ class ToDoList extends StatefulWidget {
 class _ToDoListState extends State<ToDoList> {
   final List<Item> items = [];
   final _itemSet = <Item>{};
+
   int comicsForHero(String hero) {
     return items.where((item) => item.hero == hero).length;
   }
@@ -39,16 +40,31 @@ class _ToDoListState extends State<ToDoList> {
 
   void _handleDeleteItem(Item item) {
     setState(() {
-
       items.remove(item);
     });
   }
 
-  void _handleNewItem(String itemText, String hero, int issueNumber, TextEditingController textController) {
+  void _handleNewItem(String itemText, String hero, int issueNumber,
+      Color color, TextEditingController textController) {
     setState(() {
-      Item item = Item(name: itemText, hero: hero, issueNumber: issueNumber);
+      Item item = Item(
+          name: itemText, hero: hero, issueNumber: issueNumber, color: color);
       items.insert(0, item);
       textController.clear();
+      _sortItems();
+    });
+  }
+
+  void _sortItems() {
+    items.sort((a, b) {
+      final nameComparison =
+          a.name.toLowerCase().compareTo(b.name.toLowerCase());
+
+      if (nameComparison != 0) {
+        return nameComparison;
+      }
+
+      return b.issueNumber.compareTo(a.issueNumber);
     });
   }
 
@@ -59,34 +75,34 @@ class _ToDoListState extends State<ToDoList> {
           title: const Text('Comic Collection'),
         ),
         body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8.0),
-            child: Text(
-              'Total Comics: ${items.length}',
-              style: const TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8.0),
+              child: Text(
+                'Total Comics: ${items.length}',
+                style: const TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
-          ),
-
-          Expanded(
-            child: ListView(
-              children: items.map((item) {
-                return ToDoListItem(
-                  item: item,
-                  completed: _itemSet.contains(item),
-                  onListChanged: _handleListChanged,
-                  onDeleteItem: _handleDeleteItem,
-                );
-              }).toList(),
+            Expanded(
+              child: ListView(
+                children: items.map((item) {
+                  return ToDoListItem(
+                    item: item,
+                    completed: _itemSet.contains(item),
+                    onListChanged: _handleListChanged,
+                    onDeleteItem: _handleDeleteItem,
+                  );
+                }).toList(),
+              ),
             ),
-          ),
-        ],
-      ),
-        floatingActionButton: FloatingActionButton(
-            child: const Icon(Icons.add),
+          ],
+        ),
+        floatingActionButton: FloatingActionButton.extended(
+            icon: const Icon(Icons.add),
+            label: const Text("Add Comic"),
             onPressed: () {
               showDialog(
                   context: context,
@@ -101,5 +117,6 @@ void main() {
   runApp(const MaterialApp(
     title: 'Comic Collection',
     home: ToDoList(),
+    debugShowCheckedModeBanner: false,
   ));
 }
