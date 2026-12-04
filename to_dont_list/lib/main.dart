@@ -57,7 +57,13 @@ class _ToDoListState extends State<ToDoList> {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: AppBar(
-          title: const Text('Comic Collection'),
+          title: Text(
+            'Comic Collection',
+            style: GoogleFonts.bangers(
+              fontSize: 28,
+              color: Colors.white,
+            ),
+          ),
         ),
         body: Column(
         children: [
@@ -131,10 +137,14 @@ void main() {
         ),
       ),
 
-      appBarTheme: const AppBarTheme(
+      appBarTheme: AppBarTheme(
         backgroundColor: Colors.black,
         foregroundColor: Colors.white,
         centerTitle: true,
+        titleTextStyle: GoogleFonts.bangers(
+          fontSize: 28,
+          color: Colors.white,
+        ),
       ),
 
       floatingActionButtonTheme:
@@ -143,9 +153,7 @@ void main() {
         foregroundColor: Colors.white,
       ),
 
-      inputDecorationTheme: const InputDecorationTheme(
-        border: OutlineInputBorder(),
-      ),
+    
     ),
 
     home: const ToDoList(),

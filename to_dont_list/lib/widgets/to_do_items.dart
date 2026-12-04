@@ -55,7 +55,7 @@ class ComicItem extends StatelessWidget {
       ),
       title: Text(
         item.name,
-        style: _getTextStyle(context), 
+        style: Theme.of(context).textTheme.titleMedium , 
       ),
       subtitle: Text(
         '${item.hero} - Issue #${item.issueNumber}',
