@@ -64,7 +64,7 @@ class _ToDoListState extends State<ToDoList> {
         return nameComparison;
       }
 
-      return a.issueNumber.compareTo(b.issueNumber);
+      return b.issueNumber.compareTo(a.issueNumber);
     });
   }
 
