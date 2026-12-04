@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:to_dont_list/objects/item.dart';
 
-typedef ToDoListChangedCallback = Function(Item item, bool completed);
-typedef ToDoListRemovedCallback = Function(Item item);
+typedef ToDoListChangedCallback = Function(ComicBook item, bool completed);
+typedef ToDoListRemovedCallback = Function(ComicBook item);
 
-class ToDoListItem extends StatelessWidget {
-  ToDoListItem(
+class ComicItem extends StatelessWidget {
+  ComicItem(
       {required this.item,
       required this.completed,
       required this.onListChanged,
       required this.onDeleteItem})
       : super(key: ObjectKey(item));
 
-  final Item item;
+  final ComicBook item;
   final bool completed;
 
   final ToDoListChangedCallback onListChanged;
@@ -24,9 +24,9 @@ class ToDoListItem extends StatelessWidget {
     // The BuildContext indicates where the build is
     // taking place and therefore which theme to use.
 
-    return completed //
-        ? Colors.black54
-        : Theme.of(context).primaryColor;
+    return item.publisher == 'Marvel'
+      ? Colors.red
+      : Colors.blue;
   }
 
   TextStyle? _getTextStyle(BuildContext context) {
@@ -55,12 +55,17 @@ class ToDoListItem extends StatelessWidget {
       ),
       title: Text(
         item.name,
-        style: _getTextStyle(context),
+        style: _getTextStyle(context), 
       ),
       subtitle: Text(
         '${item.hero} - Issue #${item.issueNumber}',
-
+      //add to check box using trailing checkbox
       ),
-    );
-  }
-}
+      trailing: Checkbox(
+      value: completed,
+      onChanged: (value) {
+        onListChanged(item, completed);
+       },
+    ),
+  );
+}}

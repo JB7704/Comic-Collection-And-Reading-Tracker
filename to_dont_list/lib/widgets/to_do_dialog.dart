@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 typedef ToDoListAddedCallback = Function(
-    String name, String hero, int issueNumber, TextEditingController textController);
+    String name, String hero, int issueNumber,  String publisher, TextEditingController textController);
   
 
-class ToDoDialog extends StatefulWidget {
-  const ToDoDialog({
+class ComicDialog extends StatefulWidget {
+  const ComicDialog({
     super.key,
     required this.onListAdded,
   });
@@ -13,14 +14,17 @@ class ToDoDialog extends StatefulWidget {
   final ToDoListAddedCallback onListAdded;
 
   @override
-  State<ToDoDialog> createState() => _ToDoDialogState();
+  State<ComicDialog> createState() => _ComicDialogState();
 }
 
-class _ToDoDialogState extends State<ToDoDialog> {
+class _ComicDialogState extends State<ComicDialog> {
   // Dialog with text from https://www.appsdeveloperblog.com/alert-dialog-with-a-text-field-in-flutter/
   final TextEditingController _inputController = TextEditingController();
   final TextEditingController _heroController = TextEditingController();
   final TextEditingController _issueNumber = TextEditingController();
+  //final TextEditingController _publisher = TextEditingController();
+  String _publisher = 'Marvel';
+
   final ButtonStyle yesStyle = ElevatedButton.styleFrom(
       textStyle: const TextStyle(fontSize: 20), backgroundColor: Colors.green);
   final ButtonStyle noStyle = ElevatedButton.styleFrom(
@@ -35,6 +39,7 @@ class _ToDoDialogState extends State<ToDoDialog> {
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [ 
+          
           TextField(
             controller: _inputController,
             decoration: const InputDecoration(
@@ -42,17 +47,40 @@ class _ToDoDialogState extends State<ToDoDialog> {
 
             ),
           ),
+          // make sure this is a string
           TextField(
             controller: _heroController,
             decoration: const InputDecoration(
               hintText: "Hero Name"
             ),
           ),
+          // make sure this is an int - No reason to because some comics may be one-shots and not have an issue #
           TextField(
             controller: _issueNumber,
             decoration: const InputDecoration(
-              hintText: "Issue Number"
+              hintText: "Issue Number"          
             ),
+          ),
+          const SizedBox(height: 10),
+
+          DropdownButton<String>(
+            value: _publisher,
+            isExpanded: true,
+            items: const [
+              DropdownMenuItem(
+                value: 'Marvel',
+                child: Text('Marvel'),
+              ),
+              DropdownMenuItem(
+                value: 'DC',
+                child: Text('DC'),
+              ),
+            ],
+            onChanged: (value) {
+              setState(() {
+                _publisher = value!;
+              });
+            },
           ),
         ],
       ),
@@ -62,7 +90,14 @@ class _ToDoDialogState extends State<ToDoDialog> {
           style: yesStyle,
           child: const Text('OK'),
           onPressed: () {
-            widget.onListAdded(_inputController.text, _heroController.text, int.parse(_issueNumber.text), _inputController,);
+            widget.onListAdded(
+            _inputController.text,
+            _heroController.text,
+            int.parse(_issueNumber.text),
+            _publisher,
+            _inputController,
+          );
+
             Navigator.pop(context);
           },
         ),

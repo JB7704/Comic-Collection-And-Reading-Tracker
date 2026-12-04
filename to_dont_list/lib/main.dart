@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:to_dont_list/objects/item.dart';
 import 'package:to_dont_list/widgets/to_do_items.dart';
 import 'package:to_dont_list/widgets/to_do_dialog.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class ToDoList extends StatefulWidget {
   const ToDoList({super.key});
@@ -12,13 +13,13 @@ class ToDoList extends StatefulWidget {
 }
 
 class _ToDoListState extends State<ToDoList> {
-  final List<Item> items = [];
-  final _itemSet = <Item>{};
+  final List<ComicBook> items = [];
+  final _itemSet = <ComicBook>{};
   int comicsForHero(String hero) {
     return items.where((item) => item.hero == hero).length;
   }
 
-  void _handleListChanged(Item item, bool completed) {
+  void _handleListChanged(ComicBook item, bool completed) {
     setState(() {
       // When a user changes what's in the list, you need
       // to change _itemSet inside a setState call to
@@ -37,16 +38,16 @@ class _ToDoListState extends State<ToDoList> {
     });
   }
 
-  void _handleDeleteItem(Item item) {
+  void _handleDeleteItem(ComicBook item) {
     setState(() {
 
       items.remove(item);
     });
   }
 
-  void _handleNewItem(String itemText, String hero, int issueNumber, TextEditingController textController) {
+  void _handleNewItem(String itemText, String hero, int issueNumber, String publisher, TextEditingController textController) {
     setState(() {
-      Item item = Item(name: itemText, hero: hero, issueNumber: issueNumber);
+      ComicBook item = ComicBook(name: itemText, hero: hero, issueNumber: issueNumber, publisher: publisher,);
       items.insert(0, item);
       textController.clear();
     });
@@ -63,18 +64,27 @@ class _ToDoListState extends State<ToDoList> {
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 8.0),
             child: Text(
-              'Total Comics: ${items.length}',
+              'Total Comics: ${items.length}',    
               style: const TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
               ),
             ),
           ),
-
+           // add comics read item set. unread: items.length - _itemset.length
+           Text(
+            'Comics Read: ${_itemSet.length}',
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          Text(
+            'Comics Unread: ${items.length - _itemSet.length}',
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          const SizedBox(height: 10),
           Expanded(
             child: ListView(
               children: items.map((item) {
-                return ToDoListItem(
+                return ComicItem(
                   item: item,
                   completed: _itemSet.contains(item),
                   onListChanged: _handleListChanged,
@@ -91,15 +101,53 @@ class _ToDoListState extends State<ToDoList> {
               showDialog(
                   context: context,
                   builder: (_) {
-                    return ToDoDialog(onListAdded: _handleNewItem);
+                    return ComicDialog(onListAdded: _handleNewItem);
                   });
             }));
   }
 }
 
 void main() {
-  runApp(const MaterialApp(
+  runApp(MaterialApp(
     title: 'Comic Collection',
-    home: ToDoList(),
+    theme: ThemeData(
+      brightness: Brightness.dark,
+
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: Colors.red,
+        brightness: Brightness.dark,
+      ),
+
+      scaffoldBackgroundColor: const Color(0xFF202124),
+
+      fontFamily: GoogleFonts.roboto().fontFamily,
+
+      textTheme: TextTheme(
+        headlineSmall: GoogleFonts.bangers(
+          fontSize: 26,
+        ),
+        titleLarge: GoogleFonts.bangers(
+          fontSize: 28,
+        ),
+      ),
+
+      appBarTheme: const AppBarTheme(
+        backgroundColor: Colors.black,
+        foregroundColor: Colors.white,
+        centerTitle: true,
+      ),
+
+      floatingActionButtonTheme:
+          const FloatingActionButtonThemeData(
+        backgroundColor: Colors.red,
+        foregroundColor: Colors.white,
+      ),
+
+      inputDecorationTheme: const InputDecorationTheme(
+        border: OutlineInputBorder(),
+      ),
+    ),
+
+    home: const ToDoList(),
   ));
 }

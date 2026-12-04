@@ -14,13 +14,13 @@ import 'package:to_dont_list/widgets/to_do_items.dart';
 
 void main() {
   test('Item abbreviation should be first letter', () {
-    const item = Item(name: "Amazing Spider-Man", hero: "Spider-Man", issueNumber: 129);
+    const item = ComicBook(name: "Amazing Spider-Man", hero: "Spider-Man", issueNumber: 129);
     expect(item.abbrev(), "A");
   });
 
   // Yes, you really need the MaterialApp and Scaffold
   test('Item stores comic correctly', (){
-    const item = Item(name: "Amazing Spider-Man", hero: "Spider-Man", issueNumber: 129);
+    const item = ComicBook(name: "Amazing Spider-Man", hero: "Spider-Man", issueNumber: 129);
     expect(item.name, "Amazing Spider-Man");
     expect(item.hero, "Spider-Man");
     expect(item.issueNumber, 129);
@@ -30,8 +30,8 @@ void main() {
   testWidgets("Todo list displays comic title", (tester) async{ 
     await tester.pumpWidget(MaterialApp(
       home: Scaffold(
-        body: ToDoListItem(item: const Item(name: "Amazing Spider-Man", hero: "Spider-Man", issueNumber: 129), completed: false, 
-        onListChanged: (Item item, bool completed) {}, onDeleteItem: (Item item) {},
+        body: ToDoListItem(item: const ComicBook(name: "Amazing Spider-Man", hero: "Spider-Man", issueNumber: 129), completed: false, 
+        onListChanged: (ComicBook item, bool completed) {}, onDeleteItem: (ComicBook item) {},
       )
       )));
      expect(find.text("Amazing Spider-Man"), findsOneWidget); 
@@ -39,8 +39,8 @@ void main() {
   testWidgets('ToDoListItem displays hero and issue number', (tester) async {
     await tester.pumpWidget(MaterialApp(
         home: Scaffold(
-          body: ToDoListItem(item: const Item(name: "Amazing Spider-Man", hero: "Spider-Man", issueNumber: 129), completed: false,
-          onListChanged: (Item item, bool completed) {}, onDeleteItem: (Item item) {},
+          body: ToDoListItem(item: const ComicBook(name: "Amazing Spider-Man", hero: "Spider-Man", issueNumber: 129), completed: false,
+          onListChanged: (ComicBook item, bool completed) {}, onDeleteItem: (ComicBook item) {},
           ),
         ),
       ),
@@ -52,8 +52,8 @@ testWidgets('ToDoListItem has CircleAvatar', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
-          body: ToDoListItem(item: const Item(name: "Amazing Spider-Man", hero: "Spider-Man", issueNumber: 129), completed: false,
-            onListChanged: (Item item, bool completed) {}, onDeleteItem: (Item item) {},
+          body: ToDoListItem(item: const ComicBook(name: "Amazing Spider-Man", hero: "Spider-Man", issueNumber: 129), completed: false,
+            onListChanged: (ComicBook item, bool completed) {}, onDeleteItem: (ComicBook item) {},
           ),
         ),
       ),
